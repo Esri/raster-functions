@@ -133,7 +133,7 @@ class TopographicCCorrection():
             # Topographic Effect on Spectral Response from Nadir-Pointing Sensors
             # https://www.asprs.org/wp-content/uploads/pers/1980journal/sep/1980_sep_1191-1200.pdf
             cos_i = (np.cos(slope_rads[0, :, :]) * np.cos(sun_ze_rad)) + \
-                    (np.sin(slope_rads[0, :, :] * np.sin(sun_ze_rad)) * (np.cos(sun_az_rad - aspect_rads[0, :, :])))
+                    (np.sin(slope_rads[0, :, :]) * np.sin(sun_ze_rad) * (np.cos(sun_az_rad - aspect_rads[0, :, :])))
 
             for k in range(num_bands):
                 image_flattened = image_pix_array[0, k, :, :].ravel()
